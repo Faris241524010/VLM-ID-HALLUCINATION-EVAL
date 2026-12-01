@@ -1,0 +1,39 @@
+{
+  "experiment_name": "gemma3_indonesian_visual_hallucination",
+  "random_seed": 42,
+  "model": {
+    "model_id": "google/gemma-3-4b-it",
+    "alternative_model_id": "google/gemma-3-12b-it",
+    "torch_dtype": "bfloat16",
+    "device_map": "auto"
+  },
+  "inference_params": {
+    "do_sample": false,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_new_tokens": 64,
+    "stateless_reset": true
+  },
+  "dataset": {
+    "source": "MSCOCO_2014_val2014",
+    "min_unique_categories": 3,
+    "total_selected_images": 500,
+    "positives_per_image": 3,
+    "negatives_per_image": 3,
+    "negative_sampling_strategies": [
+      "random",
+      "popular",
+      "adversarial"
+    ],
+    "split_ratio": {
+      "train": 0.0,
+      "validation_pool": 0.1,
+      "test": 0.9
+    }
+  },
+  "evaluation": {
+    "significance_alpha": 0.05,
+    "parser_calibration_target_accuracy": 0.98,
+    "inter_annotator_kappa_target": 0.8
+  }
+}
